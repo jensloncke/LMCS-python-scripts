@@ -23,7 +23,7 @@ def filter_data(df: pd.DataFrame):
 
 
 def normalize_fluorescence(df: pd.DataFrame):
-    for column_name, column in df.iteritems():
+    for column_name, column in df.items():
         F0 = np.median(column.loc[CONFIG["constants"]["F0_start_time"]:CONFIG["constants"]["F0_end_time"],].values)
         df[column_name] = df[column_name] / F0
     return df

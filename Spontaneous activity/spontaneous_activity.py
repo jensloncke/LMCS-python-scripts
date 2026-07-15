@@ -1,5 +1,5 @@
 import pandas as pd
-from scipy.signal import nuttall
+from scipy.signal.windows import nuttall
 from scipy.ndimage import gaussian_filter1d
 import numpy as np
 import plotly.express as px
@@ -108,7 +108,7 @@ def quantify(data: pd.DataFrame, df: pd.DataFrame, filename):
     po.plot(px.line(oscillations))
     smoothed_df = pd.DataFrame(columns=oscillations.columns, index=oscillations.index)
 
-    for column_name, column in oscillations.iteritems():
+    for column_name, column in oscillations.items():
         basal = calculate_baseline(oscillations[column_name])
         results.loc["Basal", column_name] = basal
         smoothed_df[column_name] = smooth_column(column, CONFIG["constants"]["smoothing_constant"])

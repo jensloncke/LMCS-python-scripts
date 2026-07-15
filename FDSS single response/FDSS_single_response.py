@@ -45,7 +45,7 @@ def calculate_response(baseline, column_values: pd.Series, start_time, end_time)
 def calculate_auc(shifted_values, start_time, end_time):
     slice = shifted_values.loc[start_time:end_time,]
     slice[slice < 0] = 0
-    return np.trapz(y=slice)
+    return np.trapezoid(y=slice)
 
 
 def calculate_rate_ATP(column_values: pd.Series, start, end):
