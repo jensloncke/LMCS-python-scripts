@@ -95,7 +95,7 @@ def extract_peak_values(column, max_idx, baseline):
 def calculate_auc(column, baseline):
     column=column.copy() - baseline
     column[column < 0] = 0
-    return np.trapz(y=column)
+    return np.trapezoid(y=column)
 
 
 def quantify(data: pd.DataFrame, df: pd.DataFrame, filename):
@@ -117,10 +117,10 @@ def quantify(data: pd.DataFrame, df: pd.DataFrame, filename):
         auc = calculate_auc(oscillations[column_name], basal)
         if oscillations[column_name].std() < CONFIG["constants"]["stdev_non-oscillating"]:
             results.loc["Oscillations", column_name] = 0
-            results.loc["Osc_cells", column_name] = False
+            results.loc["Osc_cells", column_name] = 0.0
             results.loc["STD oscillations", column_name] = oscillations[column_name].std()
         else:
-            results.loc["Osc_cells", column_name] = True
+            results.loc["Osc_cells", column_name] = 1.0
             results.loc["Oscillations", column_name] = len(max_idx)
             results.loc["STD oscillations", column_name] = oscillations[column_name].std()
         results.loc[["Avg_amplitude", "Max_amplitude", "First_amplitude", "t_MAX", "t_FIRST"], column_name] = avg_peak,\
