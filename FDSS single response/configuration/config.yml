@@ -1,11 +1,11 @@
 paths:
-  data: "C:\\Users\\u0132307\\Desktop\\TO ANALYZE\\20260618_FDSS\\RAW"
-  response: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\FDSS\\20260618_iPSCs_c2002"
+  data: "C:\\Users\\u0132307\\Desktop\\TO ANALYZE\\20260618_FDSS\\06182026_Fluo-4 - 2x2_96_02"
+  response: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\FDSS\\20260618_iPSCs_c2002\\plate2"
 constants:
-  baseline_start_time: 50
-  baseline_end_time: 130
-  start_time: 130
-  end_time: 200
+  baseline_start_time: 70
+  baseline_end_time: 90
+  start_time: 90
+  end_time: 210
   acquisition_time_interval: 1.11
   rate_duration: 10
 

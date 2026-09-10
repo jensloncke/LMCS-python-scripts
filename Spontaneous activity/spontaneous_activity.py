@@ -1,5 +1,5 @@
 import pandas as pd
-from scipy.signal.windows import nuttall
+from scipy.signal import find_peaks
 from scipy.ndimage import gaussian_filter1d
 import numpy as np
 import plotly.express as px
@@ -26,6 +26,16 @@ def set_index(df: pd.DataFrame):
         return df.copy()
 
 
+def calculate_noise_level(values: pd.Series):
+    med = np.median(values)
+    mad = np.median(np.abs(values - med))
+
+    noise = mad / 1.4826
+    noise = np.nan_to_num(noise, nan=0.0)
+
+    return max(noise, 1e-12)
+
+
 def calculate_baseline(values: pd.Series):
     minimum = values.min()
     maximum = values.max()
@@ -37,48 +47,63 @@ def calculate_baseline(values: pd.Series):
 
 
 def smooth_column(column, window_length):
-    smoothed = column.rolling(window=CONFIG["constants"]["smoothing_constant"], center=True).mean()
-    smoothed = smoothed.dropna()
-    return smoothed
+
+    return pd.Series(
+        gaussian_filter1d(
+            column.values,
+            sigma=CONFIG["constants"]["smoothing_constant"],
+        ),
+        index=column.index
+    )
 
 
-def detect_local_max_idx(column, raw_trace, baseline):
-    column = column - baseline
-    values = column.values
+def detect_local_max_idx(
+        smoothed_trace: pd.Series,
+        raw_trace: pd.Series,
+        baseline: float
+):
 
-    # Find local maxima
-    padded_vals = np.concatenate([[0], values, [0]])
-    mask_max = (padded_vals[1:-1] >= padded_vals[2:]) & (padded_vals[1:-1] > padded_vals[:-2])
-    approx_max_idx = np.argwhere(mask_max).flatten()
+    signal = smoothed_trace.values - baseline
 
-    # Find local minima
-    padded_min_vals = np.concatenate([[np.inf], values, [np.inf]])
-    mask_min = (padded_min_vals[1:-1] < padded_min_vals[2:]) & (padded_min_vals[1:-1] < padded_min_vals[:-2])
-    approx_min_idx = np.argwhere(mask_min).flatten()
+    # estimate noise from the lower part of the trace
+    baseline_values = signal[
+        signal < np.percentile(signal, 30)
+    ]
 
-    max_idx = []
-    for approx_idx in approx_max_idx:
-        # Refine true max index within ±3 window
-        window_start = max(0, approx_idx - 3)
-        window_end = min(len(raw_trace), approx_idx + 3)
-        local_window = raw_trace.values[window_start:window_end]
-        local_max_rel = np.argmax(local_window)
-        true_max_idx = window_start + local_max_rel
+    noise_level = calculate_noise_level(
+        pd.Series(baseline_values)
+    )
 
-        # Find next local minimum after approx_idx
-        following_mins = approx_min_idx[approx_min_idx > approx_idx]
-        if following_mins.size == 0:
-            continue
-        min_idx = following_mins[0]
-        min_window_start = max(0, min_idx - 3)
-        min_window_end = min(len(raw_trace), min_idx + 3)
-        true_min = np.min(raw_trace.values[min_window_start:min_window_end])
+    prominence_threshold = max(
+        CONFIG["constants"]["peak_threshold"],
+        noise_level * 3
+    )
 
-        if raw_trace.values[true_max_idx] - true_min > CONFIG["constants"]["peak_threshold"]:
-            max_idx.append(true_max_idx)
+    peaks, props = find_peaks(
+        signal,
+        prominence=prominence_threshold,
+        distance=CONFIG["constants"].get(
+            "minimum_peak_distance",
+            5
+        )
+    )
 
-    return max_idx
+    refined_peaks = []
 
+    for peak in peaks:
+
+        start = max(0, peak - 3)
+        end = min(len(raw_trace), peak + 4)
+
+        local_max = np.argmax(
+            raw_trace.values[start:end]
+        )
+
+        refined_peaks.append(
+            start + local_max
+        )
+
+    return refined_peaks
 
 def extract_peak_values(column, max_idx, baseline):
     if len(max_idx) == 0:

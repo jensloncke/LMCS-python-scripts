@@ -1,7 +1,7 @@
 paths:
-  raw_acquisitions: "C:\\Users\\u0132307\\Desktop\\TO ANALYZE\\20260123_TrexRyR2_mtCEPIA_ER"
-  data: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260123_TrexRyR2_1.5mM_ER_mito_caffeine\\Multi_measure_transfected"
-  results: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260123_TrexRyR2_1.5mM_ER_mito_caffeine\\Traces"
+  raw_acquisitions: "C:\\Users\\u0132307\\Desktop\\TO ANALYZE\\20260630_TrexRYR2_BclXL_FURA2"
+  data: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260630_TrexRyR2_BclXL_Fura2\\Multi_measure"
+  results: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260630_TrexRyR2_BclXL_Fura2\\Traces"
 normalize_fluorescence: True
 constants:
   F0_start_time: 2

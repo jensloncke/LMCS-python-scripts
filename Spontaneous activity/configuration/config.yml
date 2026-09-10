@@ -1,15 +1,15 @@
 paths:
-  data: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260116_TrexRyR2_ryanodine\\Traces"
-  results: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260116_TrexRyR2_ryanodine\\Results\\Spontaneous"
+  data: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260630_TrexRyR2_BclXL_Fura2\\Traces"
+  results: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260630_TrexRyR2_BclXL_Fura2\\Results\\Spontaneous"
 constants:
   smoothing_constant: 1
   stdev_non-oscillating: 0.04
-  peak_threshold: 0.15
+  peak_threshold: 0.17
   cut_off_percentage: 0.2
   osc_start_time: 0
-  osc_end_time: 150
+  osc_end_time: 120
 # write null if you want to execute the script for all data files in your path
-filename: "CTRL_3.nd2 - C=0_F4.xlsx"
-sheetname: "Sheet1"
-Genotype: "WT"
-ID: "20260116_WT_3"
+filename: "EV_H_1.nd2 - ratio.xlsx"
+sheetname: "FF0_resp"
+Genotype: "EV_150ng"
+ID: "20260630_EV_H_1"
