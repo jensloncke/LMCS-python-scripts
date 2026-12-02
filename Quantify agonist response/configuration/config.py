@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def parse_config(fname):
-    with open(fname, "r") as file:
+    with open(fname, "r", encoding="utf-8") as file:
         config = yaml.load(file, Loader=yaml.FullLoader)
 
     if "paths" in config:

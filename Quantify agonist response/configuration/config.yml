@@ -1,20 +1,20 @@
 paths:
-  data: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260630_TrexRyR2_BclXL_Fura2\\Traces"
-  results: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20260630_TrexRyR2_BclXL_Fura2\\Results\\0.5"
+  data: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20261123_HEKS1R_PRE84\\Traces"
+  results: "C:\\Users\\u0132307\\OneDrive - KU Leuven\\Postdoc\\Data\\Nikon\\20261123_HEKS1R_PRE84\\Results"
 constants:
   smoothing_constant: 4
   stdev_non-oscillating: 0.03
-  peak_threshold: 0.1
+  peak_threshold: 0.04
   basal_start_time: 0
   basal_end_time: 25
-  baseline_start_time: 192
-  baseline_end_time: 212
-  osc_start_time: 216
-  osc_end_time: 276
+  baseline_start_time: 82
+  baseline_end_time: 102
+  osc_start_time: 102
+  osc_end_time: 222
 # write null if you want to execute the script for all data files in your path
-filename: "XL_4.nd2 - ratio.xlsx"
+filename: "S1R_PRE_1.nd2 - ratio.xlsx"
 sheetname: "FF0_resp"
-Genotype: "BCL-XL_150ng"
-Dose: "0.5_mM_caffeine"
-ID: "20260630_XL_H_4"
+Genotype: "S1R_PRE084_1uM"
+Dose: "1µM_CCh"
+ID: "20261123_S1R_PRE1_1"
 erCEPIA: False

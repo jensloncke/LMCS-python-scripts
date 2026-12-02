@@ -285,9 +285,9 @@ def main():
             save_name_median_trace = filename[:-5] + "_" + CONFIG["Dose"] + "_median_trace.csv"
             save_name_traces = filename[:-5] + "_" + CONFIG["Dose"] + "_traces.csv"
             save_name_plot = filename[:-5] + "_" + CONFIG["Dose"] + "_median_trace.html"
-            result.to_csv(path_osc / save_name, sep=";", decimal=".")
-            traces.to_csv(os.path.join(path_traces, save_name_traces), sep=";", decimal=".")
-            median_trace.to_csv(os.path.join(path_traces, save_name_median_trace), sep=";", decimal=".")
+            result.to_csv(path_osc / save_name, sep=";", decimal=".", encoding="utf-8")
+            traces.to_csv(os.path.join(path_traces, save_name_traces), sep=";", decimal=".", encoding="utf-8")
+            median_trace.to_csv(os.path.join(path_traces, save_name_median_trace), sep=";", decimal=".", encoding="utf-8")
             plot_median_trace(median_trace.iloc[:, [0]], save_name_plot, path_traces)
             with open(path_osc / save_name_yaml,
                       'w') as file:  # with zorgt er voor dat file.close niet meer nodig is na with block
@@ -314,9 +314,9 @@ def main():
         save_name_median_trace = CONFIG["filename"][:-5] + "_" + CONFIG["Dose"] + "_median_trace.csv"
         save_name_traces = CONFIG["filename"][:-5] + "_" + CONFIG["Dose"] + "_traces.csv"
         save_name_plot = CONFIG["filename"][:-5] + "_" + CONFIG["Dose"] + "_median_trace.html"
-        result.to_csv(path_osc / save_name, sep=",", decimal=".")
-        traces.to_csv(os.path.join(path_traces, save_name_traces), sep=",", decimal=".")
-        median_trace.to_csv(os.path.join(path_traces, save_name_median_trace), sep=";", decimal=".")
+        result.to_csv(path_osc / save_name, sep=",", decimal=".", encoding="utf-8")
+        traces.to_csv(os.path.join(path_traces, save_name_traces), sep=",", decimal=".", encoding="utf-8")
+        median_trace.to_csv(os.path.join(path_traces, save_name_median_trace), sep=";", decimal=".", encoding="utf-8")
         plot_median_trace(median_trace.iloc[:, [0]], save_name_plot, path_traces)
         with open(path_osc / save_name_yaml,
                   'w') as file:

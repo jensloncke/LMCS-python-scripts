@@ -9,7 +9,7 @@ constants:
   osc_start_time: 0
   osc_end_time: 120
 # write null if you want to execute the script for all data files in your path
-filename: "EV_H_1.nd2 - ratio.xlsx"
+filename: "XL_4.nd2 - ratio.xlsx"
 sheetname: "FF0_resp"
-Genotype: "EV_150ng"
-ID: "20260630_EV_H_1"
+Genotype: "XL_150ng"
+ID: "20260630_XL_H_4"
